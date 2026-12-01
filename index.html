@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LONGJOHNSENDERS</title>
+<meta name="description" content="LONGJOHNSENDERS">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000}
+  body{
+    display:grid;place-items:center;min-height:100svh;overflow:hidden;
+    color:#fff;font-family:'Orbitron',ui-monospace,monospace;
+  }
+  /* faint HUD scanlines */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+  }
+  /* soft vignette */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85) 100%);
+  }
+  h1{
+    position:relative;z-index:1;
+    font-weight:800;
+    font-size:clamp(20px,6.4vw,96px);
+    letter-spacing:.14em;
+    padding-left:.14em;            /* balance trailing letter-spacing */
+    white-space:nowrap;
+    overflow:hidden;
+    text-shadow:0 0 18px rgba(255,255,255,.35),0 0 2px #fff;
+    animation:flicker 6s infinite;
+  }
+  h1 span{display:inline-block;opacity:0;transition:opacity .15s}
+  h1 span.on{opacity:1}
+  h1 span.scr{opacity:.55;font-weight:500}
+  /* sweeping light across the word */
+  h1::after{
+    content:"";position:absolute;top:-20%;bottom:-20%;width:18%;left:-30%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+    transform:skewX(-20deg);mix-blend-mode:screen;
+    animation:sweep 5s 2.2s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{left:-30%}35%,100%{left:120%}}
+  @keyframes flicker{
+    0%,96%,100%{opacity:1}
+    97%{opacity:.55}
+    98%{opacity:1}
+    99%{opacity:.75}
+  }
+  @media (prefers-reduced-motion:reduce){
+    h1,h1::after{animation:none}
+    h1 span{opacity:1}
+  }
+</style>
+</head>
+<body>
+<h1 id="w" aria-label="LONGJOHNSENDERS">LONGJOHNSENDERS</h1>
+
+<script>
+  // HUD-style decode: letters scramble, then lock in left to right
+  const el=document.getElementById('w');
+  const word=el.textContent;
+  const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.textContent='';
+  const spans=[...word].map(ch=>{
+    const s=document.createElement('span');
+    s.textContent=ch; s.setAttribute('aria-hidden','true');
+    el.appendChild(s); return s;
+  });
+  if(reduce){spans.forEach(s=>s.classList.add('on'));}
+  else{
+    spans.forEach((s,i)=>{
+      const start=150+i*70, lock=start+380;
+      setTimeout(()=>{
+        s.classList.add('on','scr');
+        const t=setInterval(()=>{s.textContent=glyphs[Math.random()*glyphs.length|0]},45);
+        setTimeout(()=>{clearInterval(t);s.textContent=word[i];s.classList.remove('scr')},lock-start);
+      },start);
+    });
+  }
+</script>
+</body>
+</html>
