@@ -91,6 +91,20 @@
   .buy[aria-disabled="true"]{background:transparent;color:#fff;opacity:.5;pointer-events:none}
   .fine{font-size:12px;opacity:.55;margin-top:12px;text-align:center}
 
+  .next{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:8px 20px clamp(32px,6vw,64px)}
+  .next h3{font-family:'Orbitron',ui-monospace,monospace;font-size:13px;letter-spacing:.3em;opacity:.6;font-weight:500;
+    border-top:1px solid rgba(255,255,255,.15);padding-top:28px;margin-bottom:20px}
+  .cards{display:grid;gap:20px;grid-template-columns:1fr}
+  @media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid rgba(255,255,255,.18);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card .ph{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.2);
+    font-family:'Orbitron',ui-monospace,monospace;font-size:11px;letter-spacing:.3em;opacity:.45;margin-bottom:6px}
+  .card h4{font-family:'Orbitron',ui-monospace,monospace;font-size:18px;letter-spacing:.05em}
+  .card p{font-size:14px;opacity:.75}
+  .card .compat{font-size:12px;letter-spacing:.08em;opacity:.6}
+  .card .soon{margin-top:auto;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.25em;
+    border:1px solid rgba(255,255,255,.35);padding:10px;text-align:center;opacity:.6}
+
   footer{padding:28px 20px;text-align:center;font-size:12px;opacity:.5;letter-spacing:.08em}
   footer a{color:inherit}
 
@@ -122,6 +136,11 @@
   </section>
 </main>
 
+<section class="next" aria-labelledby="next-h">
+  <h3 id="next-h">// COMING SOON</h3>
+  <div class="cards" id="next-cards"></div>
+</section>
+
 <footer class="hud">
   &copy; <span id="yr"></span> LONGJOHNSENDERS &nbsp;·&nbsp; <a href="mailto:contact@longjohnsenders.com">CONTACT</a>
 </footer>
@@ -131,7 +150,7 @@
   const PRODUCT = {
     name:  "PHub",
     price: "$20.00",
-    desc:  "Precision-machined 316 stainless steel thread adapter. Placeholder description — replace with final copy.",
+    desc:  "Precision-machined 316 stainless steel thread adapter. Converts a 1/2-28 thread to the 1.375-8 quick-detach PHub thread for LONGJOHNSENDERS thread protectors and blast shields.",
     specs: [                                 // [label, value] — placeholders
       ["Material", "316 stainless steel"],
       ["Internal thread", "1/2-28"],
@@ -143,6 +162,15 @@
     // While empty, the button shows "COMING SOON" and is disabled.
     stripeLink: ""
   };
+  // Upcoming PHub-compatible products (no prices until launch)
+  const UPCOMING = [
+    { name: "PHub Thread Protector", tag: "PRODUCT 002",
+      desc: "Protects the PHub's external threads when nothing is attached. Quick-detach on and off.",
+      compat: "Fits PHub · 1.375-8 thread" },
+    { name: "PHub Blast Shield", tag: "PRODUCT 003",
+      desc: "Quick-detach blast shield that threads directly onto the PHub.",
+      compat: "Fits PHub · 1.375-8 thread" }
+  ];
   /* ===================================== */
 
   const $ = id => document.getElementById(id);
@@ -163,6 +191,17 @@
     buy.setAttribute('aria-disabled','true');
     buy.removeAttribute('href');
   }
+  UPCOMING.forEach(u=>{
+    const c=document.createElement('article'); c.className='card';
+    const mk=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=txt; c.append(e); return e;};
+    mk('div','ph','IMAGE PENDING');
+    mk('div','tag hud','// '+u.tag);
+    mk('h4','',u.name);
+    mk('p','',u.desc);
+    mk('div','compat',u.compat);
+    mk('div','soon','COMING SOON');
+    $('next-cards').append(c);
+  });
   $('yr').textContent=new Date().getFullYear();
 
   // HUD-style decode on the wordmark
