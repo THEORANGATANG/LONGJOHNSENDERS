@@ -105,6 +105,12 @@
   .card .soon{margin-top:auto;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.25em;
     border:1px solid rgba(255,255,255,.35);padding:10px;text-align:center;opacity:.6}
 
+  .portal-wrap{position:relative;z-index:1;text-align:center;padding:0 20px clamp(24px,5vw,48px)}
+  .portal{display:inline-block;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.3em;
+    color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:12px 22px;opacity:.65;
+    transition:opacity .2s,box-shadow .2s,border-color .2s}
+  .portal:hover,.portal:focus-visible{opacity:1;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.25);outline:none}
+
   footer{padding:28px 20px;text-align:center;font-size:12px;opacity:.5;letter-spacing:.08em}
   footer a{color:inherit}
 
@@ -140,6 +146,8 @@
   <h3 id="next-h">// COMING SOON</h3>
   <div class="cards" id="next-cards"></div>
 </section>
+
+<div class="portal-wrap"><a class="portal" href="pokemon/">// POKÉMON PORTAL &rarr;</a></div>
 
 <footer class="hud">
   &copy; <span id="yr"></span> LONGJOHNSENDERS &nbsp;·&nbsp; <a href="mailto:contact@longjohnsenders.com">CONTACT</a>

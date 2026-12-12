@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Portal · LONGJOHNSENDERS</title>
+<meta name="description" content="LONGJOHNSENDERS Pokémon card singles.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000}
+  body{min-height:100svh;color:#fff;font-family:'Inter',system-ui,sans-serif;line-height:1.55;display:flex;flex-direction:column}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%)}
+  header,main,footer{position:relative;z-index:1}
+  .hud{font-family:'Orbitron',ui-monospace,monospace}
+
+  header{padding:clamp(28px,6vw,56px) 20px 8px;text-align:center}
+  .mark{font-family:'Orbitron',ui-monospace,monospace;font-weight:800;font-size:clamp(16px,3.4vw,36px);
+    letter-spacing:.14em;padding-left:.14em;color:#fff;text-decoration:none;white-space:nowrap;
+    text-shadow:0 0 18px rgba(255,255,255,.35),0 0 2px #fff}
+
+  main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px}
+  .tag{font-size:12px;letter-spacing:.3em;opacity:.6}
+  h1{font-family:'Orbitron',ui-monospace,monospace;font-weight:800;font-size:clamp(24px,4vw,40px);
+    letter-spacing:.08em;margin:10px 0 12px;line-height:1.2}
+  .lede{opacity:.75;max-width:52ch;margin-bottom:32px}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .slot{border:1px solid rgba(255,255,255,.15);padding:12px;display:flex;flex-direction:column;gap:8px}
+  .slot .ph{aspect-ratio:63/88;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.2);
+    font-family:'Orbitron',ui-monospace,monospace;font-size:10px;letter-spacing:.25em;opacity:.4;text-align:center}
+  .slot .ln{height:10px;background:rgba(255,255,255,.08)}
+  .slot .ln.s{width:55%}
+
+  .status{margin-top:32px;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.25em;
+    border:1px solid rgba(255,255,255,.35);padding:14px;text-align:center;opacity:.6}
+  .status .blink{animation:blink 1.2s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+
+  .back-wrap{text-align:center;padding:8px 20px clamp(24px,5vw,48px);position:relative;z-index:1}
+  .back{display:inline-block;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.3em;
+    color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:12px 22px;opacity:.65;
+    transition:opacity .2s,box-shadow .2s,border-color .2s}
+  .back:hover,.back:focus-visible{opacity:1;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.25);outline:none}
+
+  footer{padding:28px 20px;text-align:center;font-size:12px;opacity:.5;letter-spacing:.08em}
+  footer a{color:inherit}
+  .fine{font-size:11px;opacity:.5;margin-top:24px;text-align:center}
+  @media (prefers-reduced-motion:reduce){.status .blink{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="../" aria-label="LONGJOHNSENDERS home">LONGJOHNSENDERS</a>
+</header>
+
+<main>
+  <div class="tag hud">// POKÉMON PORTAL</div>
+  <h1>CARD VAULT</h1>
+  <p class="lede">Pokémon card singles. Inventory is being scanned and catalogued now.</p>
+
+  <div class="grid" id="grid" aria-hidden="true"></div>
+
+  <div class="status">INVENTORY SCANNING<span class="blink">_</span></div>
+  <p class="fine">Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK Inc. LONGJOHNSENDERS is not affiliated with or endorsed by them.</p>
+</main>
+
+<div class="back-wrap"><a class="back" href="../">&larr; BACK TO PARTS</a></div>
+
+<footer class="hud">
+  &copy; <span id="yr"></span> LONGJOHNSENDERS &nbsp;·&nbsp; <a href="mailto:contact@longjohnsenders.com">CONTACT</a>
+</footer>
+
+<script>
+  // Placeholder card slots until real inventory is connected
+  const g=document.getElementById('grid');
+  for(let i=0;i<8;i++){
+    const d=document.createElement('div'); d.className='slot';
+    d.innerHTML='<div class="ph">CARD<br>PENDING</div><div class="ln"></div><div class="ln s"></div>';
+    g.append(d);
+  }
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
