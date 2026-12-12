@@ -4,43 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LONGJOHNSENDERS</title>
-<meta name="description" content="LONGJOHNSENDERS">
+<meta name="description" content="LONGJOHNSENDERS — precision-machined thread adapters.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:#000}
+  html,body{background:#000}
   body{
-    display:grid;place-items:center;min-height:100svh;overflow:hidden;
-    color:#fff;font-family:'Orbitron',ui-monospace,monospace;
+    min-height:100svh;color:#fff;
+    font-family:'Inter',system-ui,sans-serif;line-height:1.55;
+    display:flex;flex-direction:column;
   }
-  /* faint HUD scanlines */
   body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
   }
-  /* soft vignette */
   body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85) 100%);
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%);
   }
+  header,main,footer{position:relative;z-index:1}
+  .hud{font-family:'Orbitron',ui-monospace,monospace}
+
+  header{padding:clamp(28px,6vw,56px) 20px 8px;text-align:center}
   h1{
-    position:relative;z-index:1;
-    font-weight:800;
-    font-size:clamp(20px,6.4vw,96px);
-    letter-spacing:.14em;
-    padding-left:.14em;            /* balance trailing letter-spacing */
-    white-space:nowrap;
-    overflow:hidden;
+    position:relative;display:inline-block;
+    font-family:'Orbitron',ui-monospace,monospace;font-weight:800;
+    font-size:clamp(18px,4.6vw,56px);
+    letter-spacing:.14em;padding-left:.14em;
+    white-space:nowrap;overflow:hidden;
     text-shadow:0 0 18px rgba(255,255,255,.35),0 0 2px #fff;
     animation:flicker 6s infinite;
   }
   h1 span{display:inline-block;opacity:0;transition:opacity .15s}
   h1 span.on{opacity:1}
   h1 span.scr{opacity:.55;font-weight:500}
-  /* sweeping light across the word */
   h1::after{
     content:"";position:absolute;top:-20%;bottom:-20%;width:18%;left:-30%;
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
@@ -48,12 +48,52 @@
     animation:sweep 5s 2.2s ease-in-out infinite;
   }
   @keyframes sweep{0%{left:-30%}35%,100%{left:120%}}
-  @keyframes flicker{
-    0%,96%,100%{opacity:1}
-    97%{opacity:.55}
-    98%{opacity:1}
-    99%{opacity:.75}
+  @keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:.55}98%{opacity:1}99%{opacity:.75}}
+
+  main{
+    flex:1;width:100%;max-width:1040px;margin:0 auto;
+    padding:clamp(24px,5vw,56px) 20px;
+    display:grid;gap:clamp(28px,5vw,64px);align-items:center;
+    grid-template-columns:1fr;
   }
+  @media (min-width:760px){main{grid-template-columns:1fr 1fr}}
+
+  .shot{
+    position:relative;aspect-ratio:1;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.18);
+    background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.08),transparent 65%);
+  }
+  .shot img{width:78%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8))}
+  /* HUD corner brackets */
+  .shot::before,.shot::after{
+    content:"";position:absolute;width:22px;height:22px;border:2px solid #fff;
+  }
+  .shot::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .shot::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  .tag{font-size:12px;letter-spacing:.3em;opacity:.6}
+  h2{font-family:'Orbitron',ui-monospace,monospace;font-weight:800;
+     font-size:clamp(22px,3.2vw,34px);letter-spacing:.06em;margin:10px 0 14px;line-height:1.2}
+  .price{font-family:'Orbitron',ui-monospace,monospace;font-size:clamp(22px,2.6vw,28px);margin-bottom:18px}
+  .desc{opacity:.8;max-width:46ch;margin-bottom:22px}
+  .specs{list-style:none;border-top:1px solid rgba(255,255,255,.15);margin-bottom:28px}
+  .specs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.15);font-size:14px}
+  .specs li span:first-child{opacity:.6}
+
+  .buy{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    font-family:'Orbitron',ui-monospace,monospace;font-weight:800;letter-spacing:.2em;
+    padding:18px 20px;background:#fff;color:#000;border:1px solid #fff;
+    transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .buy:hover,.buy:focus-visible{background:#000;color:#fff;box-shadow:0 0 24px rgba(255,255,255,.35);outline:none}
+  .buy[aria-disabled="true"]{background:transparent;color:#fff;opacity:.5;pointer-events:none}
+  .fine{font-size:12px;opacity:.55;margin-top:12px;text-align:center}
+
+  footer{padding:28px 20px;text-align:center;font-size:12px;opacity:.5;letter-spacing:.08em}
+  footer a{color:inherit}
+
   @media (prefers-reduced-motion:reduce){
     h1,h1::after{animation:none}
     h1 span{opacity:1}
@@ -61,12 +101,71 @@
 </style>
 </head>
 <body>
-<h1 id="w" aria-label="LONGJOHNSENDERS">LONGJOHNSENDERS</h1>
+
+<header>
+  <h1 id="w" aria-label="LONGJOHNSENDERS">LONGJOHNSENDERS</h1>
+</header>
+
+<main>
+  <div class="shot">
+    <img id="p-img" src="assets/product.webp" alt="" width="494" height="534">
+  </div>
+
+  <section aria-labelledby="p-name">
+    <div class="tag hud">// PRODUCT 001</div>
+    <h2 id="p-name"></h2>
+    <div class="price" id="p-price"></div>
+    <p class="desc" id="p-desc"></p>
+    <ul class="specs" id="p-specs"></ul>
+    <a class="buy" id="p-buy" href="#">BUY NOW</a>
+    <p class="fine">Secure checkout by Stripe. Ohio sales tax calculated at checkout.<br>Ships to U.S. addresses only.</p>
+  </section>
+</main>
+
+<footer class="hud">
+  &copy; <span id="yr"></span> LONGJOHNSENDERS &nbsp;·&nbsp; <a href="mailto:contact@longjohnsenders.com">CONTACT</a>
+</footer>
 
 <script>
-  // HUD-style decode: letters scramble, then lock in left to right
-  const el=document.getElementById('w');
-  const word=el.textContent;
+  /* ===== EDIT PRODUCT DETAILS HERE ===== */
+  const PRODUCT = {
+    name:  "MUZZLE THREAD ADAPTER",          // placeholder
+    price: "$00.00",                         // placeholder
+    desc:  "Precision-machined steel thread adapter. Placeholder description — replace with final copy.",
+    specs: [                                 // [label, value] — placeholders
+      ["Material", "Stainless steel"],
+      ["Thread",   "TBD"],
+      ["Finish",   "Machined"],
+      ["Shipping", "Flat rate, USPS"]
+    ],
+    // Paste your Stripe Payment Link here (https://buy.stripe.com/...).
+    // While empty, the button shows "COMING SOON" and is disabled.
+    stripeLink: ""
+  };
+  /* ===================================== */
+
+  const $ = id => document.getElementById(id);
+  $('p-name').textContent  = PRODUCT.name;
+  $('p-price').textContent = PRODUCT.price;
+  $('p-desc').textContent  = PRODUCT.desc;
+  $('p-img').alt = PRODUCT.name;
+  PRODUCT.specs.forEach(([k,v])=>{
+    const li=document.createElement('li');
+    const a=document.createElement('span'), b=document.createElement('span');
+    a.textContent=k; b.textContent=v; li.append(a,b); $('p-specs').append(li);
+  });
+  const buy=$('p-buy');
+  if(/^https:\/\/buy\.stripe\.com\//.test(PRODUCT.stripeLink)){
+    buy.href=PRODUCT.stripeLink;
+  }else{
+    buy.textContent='COMING SOON';
+    buy.setAttribute('aria-disabled','true');
+    buy.removeAttribute('href');
+  }
+  $('yr').textContent=new Date().getFullYear();
+
+  // HUD-style decode on the wordmark
+  const el=$('w'), word=el.textContent;
   const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.textContent='';
