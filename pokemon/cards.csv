@@ -1,1 +1,113 @@
-name,set,number,price,image,url
+name,set,number,price,image,url,condition,language,quantity,sku
+Magikarp,SV02: Paldea Evolved,203/193,299.13,https://d1rv4ufwpgk2kk.cloudfront.net/497606.jpg,,PSA,English,1,SV0-203/193-PSA10
+Jolteon ex,SV8a: Terastal Fest ex,209/187,79.59,https://d1rv4ufwpgk2kk.cloudfront.net/602673-1754268616096.jpg,,PSA 10,Japanese,1,SV8-209/187-PSA10
+Gengar ex,ME: 30th Celebration,154/128,49.04,https://d1rv4ufwpgk2kk.cloudfront.net/717610.jpg,,Near Mint,English,1,ME:-154/128-NM
+Gengar (Prime),ME: 30th Celebration Classic Collection,94/102,37.34,https://d1rv4ufwpgk2kk.cloudfront.net/716198.jpg,,Near Mint,English,1,ME:-94/102-NM
+Lugia,30th Celebration,142,36.99,https://d1rv4ufwpgk2kk.cloudfront.net/14451324.jpg,,Near Mint,Chinese,1,30T-142-NM
+Pikachu & ZekromTag Team GX,30th Celebration,160,22.63,https://mycardpal.com/images/articles/908338.jpg,,Near Mint,Chinese,1,30T-160-NM
+Greninja BREAK,XY - BREAKpoint,41/122,22.63,https://d1rv4ufwpgk2kk.cloudfront.net/111548.jpg,,Near Mint,English,1,XY -41/122-NM
+Mew Ex,30th Celebration,129,19.52,https://d1rv4ufwpgk2kk.cloudfront.net/14486884-1793126809241.jpg,,Near Mint,Chinese,1,30T-129-NM
+Shining Celebi,ME: 30th Celebration Classic Collection,106/105,13.99,https://d1rv4ufwpgk2kk.cloudfront.net/716205.jpg,,Near Mint,English,1,ME:-106/105-NM
+Pikachu,ME: 30th Celebration Classic Collection,58/102,13.55,https://d1rv4ufwpgk2kk.cloudfront.net/716194.jpg,,Near Mint,English,1,ME:-58/102-NM
+Pikachu ex,30th Celebration,048/103,12.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451361.jpg,,Near Mint,Chinese,9,30T-048/103-NM
+Vaporeon ex (Mirror Holo),Start Deck 100 Battle Collection,161/742,11.33,https://d1rv4ufwpgk2kk.cloudfront.net/669900.jpg,,Near Mint,Japanese,1,STA-161/742-NM
+Dark Tyranitar,30th Celebration,144,11.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451327.jpg,,Near Mint,Chinese,1,30T-144-NM
+Salamence ex,ME: 30th Celebration,156/128,9.24,https://d1rv4ufwpgk2kk.cloudfront.net/716233.jpg,,Near Mint,English,1,ME:-156/128-NM
+Salamence ex,30th Celebration,133,9.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451316.jpg,,Near Mint,Chinese,1,30T-133-NM
+Fuecoco ex,ME: 30th Celebration,147/128,8.61,https://d1rv4ufwpgk2kk.cloudfront.net/716229.jpg,,Near Mint,English,1,ME:-147/128-NM
+Pikachu ex,30th Celebration,127,8.61,https://d1rv4ufwpgk2kk.cloudfront.net/14451309.jpg,,Near Mint,Chinese,2,30T-127-NM
+Pikachu ex,30th Celebration,126,8.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451307.jpg,,Near Mint,Chinese,1,30T-126-NM
+N,ME: 30th Celebration Classic Collection,101/101,7.83,https://d1rv4ufwpgk2kk.cloudfront.net/716202.jpg,,Near Mint,English,3,ME:-101/101-NM
+Mewtwo Ex,30th Celebration,128,7.00,https://d1rv4ufwpgk2kk.cloudfront.net/14486883-1793126857245.jpg,,Near Mint,Chinese,2,30T-128-NM
+M Gardevoir EX,M6a: MEGA Expansion 30th Celebration,156/103,6.50,https://d1rv4ufwpgk2kk.cloudfront.net/717000.jpg,,Near Mint,Japanese,2,M6A-156/103-NM
+Palkia LV.X,ME: 30th Celebration Classic Collection,106/106,6.18,https://d1rv4ufwpgk2kk.cloudfront.net/716203.jpg,,Near Mint,English,1,ME:-106/106-NM
+Crobat G,30th Celebration,149,6.03,https://d1rv4ufwpgk2kk.cloudfront.net/14451333.jpg,,Near Mint,Chinese,1,30T-149-NM
+Greninja ex,30th Celebration,125,5.99,https://d1rv4ufwpgk2kk.cloudfront.net/14451306.jpg,,Near Mint,Chinese,2,30T-125-NM
+Morpeko,30th Celebration,110,5.91,https://d1rv4ufwpgk2kk.cloudfront.net/14451282.jpg,,Near Mint,Chinese,2,30T-110-NM
+Rayquaza ex,30th Celebration,154,5.79,https://d1rv4ufwpgk2kk.cloudfront.net/14451350.jpg,,Near Mint,Chinese,1,30T-154-NM
+Mew ex,30th Celebration,135,5.60,https://d1rv4ufwpgk2kk.cloudfront.net/14451337.jpg,,Near Mint,Chinese,2,30T-135-NM
+Ditto,M6a: MEGA Expansion 30th Celebration,121/103,5.04,https://d1rv4ufwpgk2kk.cloudfront.net/1600000460-1796064305639.jpg,,Near Mint,English,6,M6A-121/103-NM
+Genesect ex,30th Celebration,155,5.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451341.jpg,,Near Mint,Chinese,1,30T-155-NM
+Fuecoco ex,30th Celebration,124,5.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451305.jpg,,Near Mint,Chinese,2,30T-124-NM
+Maushold,ME: 30th Celebration,146/128,4.73,https://d1rv4ufwpgk2kk.cloudfront.net/716228.jpg,,Near Mint,English,1,ME:-146/128-NM
+Alolan Meowth,30th Celebration,115,3.77,https://d1rv4ufwpgk2kk.cloudfront.net/14451290.jpg,,Near Mint,Chinese,4,30T-115-NM
+Ninetales ex,151 Collect,178/151,3.74,https://d1rv4ufwpgk2kk.cloudfront.net/8709220.jpg,,PSA,Chinese,1,151-178/151-PSA10
+Scizor ex,30th Celebration,145,3.48,https://d1rv4ufwpgk2kk.cloudfront.net/14451328.jpg,,Near Mint,Chinese,1,30T-145-NM
+Delcatty,30th Celebration,143,3.25,https://d1rv4ufwpgk2kk.cloudfront.net/14451326.jpg,,Near Mint,Chinese,2,30T-143-NM
+Misty,30th Celebration,138,3.25,https://d1rv4ufwpgk2kk.cloudfront.net/14451320.jpg,,Near Mint,Chinese,2,30T-138-NM
+Kommo-O,M6a: MEGA Expansion 30th Celebration,119/103,3.24,https://d1rv4ufwpgk2kk.cloudfront.net/1600000459.jpg,,Near Mint,English,5,M6A-119/103-NM
+Meowth,30th Celebration,120,3.22,https://d1rv4ufwpgk2kk.cloudfront.net/14451297.jpg,,Near Mint,Chinese,3,30T-120-NM
+Reshiram ex,SV: White Flare,158/086,3.20,https://d1rv4ufwpgk2kk.cloudfront.net/642275.jpg,,Near Mint,English,1,SV:-158/086-NM
+Hisuian Zorua,30th Celebration,122,2.99,https://d1rv4ufwpgk2kk.cloudfront.net/14451301.jpg,,Near Mint,Chinese,2,30T-122-NM
+Maushold,30th Celebration,123,2.78,https://d1rv4ufwpgk2kk.cloudfront.net/14451303.jpg,,Near Mint,Chinese,2,30T-123-NM
+Alolan Exeggutor,30th Celebration,104,2.70,https://d1rv4ufwpgk2kk.cloudfront.net/14451271.jpg,,Near Mint,Chinese,1,30T-104-NM
+Solgaleo GX,30th Celebration,158,2.56,https://d1rv4ufwpgk2kk.cloudfront.net/14451347.jpg,,Near Mint,Chinese,3,30T-158-NM
+Chandelure,30th Celebration,112,2.50,https://d1rv4ufwpgk2kk.cloudfront.net/14451287.jpg,,Near Mint,Chinese,3,30T-112-NM
+Drifloon,30th Celebration,111,2.47,https://d1rv4ufwpgk2kk.cloudfront.net/14451285.jpg,,Near Mint,Chinese,6,30T-111-NM
+Sylveon ex,30th Celebration,59,2.40,https://d1rv4ufwpgk2kk.cloudfront.net/14451376.jpg,,Near Mint,Chinese,10,30T-59-NM
+Lapras,ME: 30th Celebration,131/128,2.39,https://d1rv4ufwpgk2kk.cloudfront.net/696683.jpg,,Near Mint,English,2,ME:-131/128-NM
+Palkia LV.X,30th Celebration,147,2.38,https://d1rv4ufwpgk2kk.cloudfront.net/14451331.jpg,,Near Mint,Chinese,1,30T-147-NM
+Greninja ex,SV06: Twilight Masquerade,106/167,2.36,https://d1rv4ufwpgk2kk.cloudfront.net/550150.jpg,,PSA,English,1,SV0-106/167-PSA10
+Umbreon Ex,CSV9.5C,104,2.35,https://d1rv4ufwpgk2kk.cloudfront.net/13572386-cn-4ee17b64-3757-42da-9e52-ef04f5385206-1793136776252.jpg,,Near Mint,Chinese,1,CSV-104-NM
+Moltres,ME: 30th Celebration,130/128,2.29,https://d1rv4ufwpgk2kk.cloudfront.net/716219.jpg,,Near Mint,English,1,ME:-130/128-NM
+Zapdos,ME: 30th Celebration,133/128,2.15,https://d1rv4ufwpgk2kk.cloudfront.net/716221.jpg,,Near Mint,English,1,ME:-133/128-NM
+Galarian Meowth,ME: 30th Celebration,141/128,2.10,https://d1rv4ufwpgk2kk.cloudfront.net/716226.jpg,,Near Mint,English,3,ME:-141/128-NM
+Mew ex,30th Celebration,57,2.09,https://d1rv4ufwpgk2kk.cloudfront.net/14451368.jpg,,Near Mint,Chinese,4,30T-57-NM
+Articuno,ME: 30th Celebration,132/128,2.09,https://d1rv4ufwpgk2kk.cloudfront.net/716220.jpg,,Near Mint,English,2,ME:-132/128-NM
+Unown V,CS6.5C,27,1.99,https://d1rv4ufwpgk2kk.cloudfront.net/11467935.jpg,,Near Mint,Chinese,1,CS6-27-NM
+Iron Crown Ex,CSV9.5C,85,1.99,https://d1rv4ufwpgk2kk.cloudfront.net/13621049-1788815292165.jpg,,Near Mint,Chinese,1,CSV-85-NM
+Sneasel,30th Celebration,140,1.93,https://d1rv4ufwpgk2kk.cloudfront.net/14451323.jpg,,Near Mint,Chinese,1,30T-140-NM
+Lapras,30th Celebration,106,1.82,https://d1rv4ufwpgk2kk.cloudfront.net/14451275.jpg,,Near Mint,Chinese,7,30T-106-NM
+Greninja ex,30th Celebration,15,1.79,https://d1rv4ufwpgk2kk.cloudfront.net/14451278.jpg,,Near Mint,Chinese,7,30T-15-NM
+Fuecoco ex,30th Celebration,9,1.76,https://d1rv4ufwpgk2kk.cloudfront.net/14451265.jpg,,Near Mint,Chinese,8,30T-9-NM
+Tauros,ME04: Chaos Rising,096/086,1.72,https://dz3we2x72f7ol.cloudfront.net/expansions/chaos-rising/en-us/SN54_EN_96.png,,Near Mint,English,1,ME0-096/086-NM
+Mega Scrafty ex,M2a: High Class Pack: MEGA Dream ex,231/193,1.71,https://d1rv4ufwpgk2kk.cloudfront.net/665903-1769902319429.jpg,,PSA,Japanese,1,M2A-231/193-PSA10
+Jirachi ex,30th Celebration,81,1.70,https://d1rv4ufwpgk2kk.cloudfront.net/14451395.jpg,,Near Mint,Chinese,10,30T-81-NM
+Pidgeot ex,SV03: Obsidian Flames,217/197,1.57,https://d1rv4ufwpgk2kk.cloudfront.net/509966.jpg,,Near Mint,English,1,SV0-217/197-NM
+Hisuian Zorua,ME: 30th Celebration,145/128,1.55,https://d1rv4ufwpgk2kk.cloudfront.net/696686.jpg,,Near Mint,English,1,ME:-145/128-NM
+Bloodmoon Ursaluna Ex,CSV9.5C,154,1.49,https://d1rv4ufwpgk2kk.cloudfront.net/13574877-1788815290567.jpg,,Near Mint,Chinese,1,CSV-154-NM
+Salamence ex,30th Celebration,88,1.49,https://d1rv4ufwpgk2kk.cloudfront.net/14451402.jpg,,Near Mint,Chinese,11,30T-88-NM
+Lycanroc,30th Celebration,113,1.36,https://d1rv4ufwpgk2kk.cloudfront.net/14451288.jpg,,Near Mint,Chinese,2,30T-113-NM
+Hop's Wooloo,SV9: Battle Partners,112/100,1.28,https://d1rv4ufwpgk2kk.cloudfront.net/614988-1754265150389.jpg,,PSA,Japanese,1,SV9-112/100-PSA10
+Gholdengo,30th Celebration,118,1.20,https://d1rv4ufwpgk2kk.cloudfront.net/14451296.jpg,,Near Mint,Chinese,7,30T-118-NM
+Articuno,30th Celebration,107,1.19,https://d1rv4ufwpgk2kk.cloudfront.net/14451277.jpg,,Near Mint,Chinese,4,30T-107-NM
+Mewtwo,30th Celebration,54,1.14,https://d1rv4ufwpgk2kk.cloudfront.net/14451366.jpg,,Near Mint,Chinese,4,30T-54-NM
+Reshiram V,SWSH12: Silver Tempest,024/195,1.12,https://d1rv4ufwpgk2kk.cloudfront.net/451655.jpg,,CGC,English,1,SWS-024/195-CGC10
+Nidorina,30th Celebration,114,1.05,https://d1rv4ufwpgk2kk.cloudfront.net/14451289.jpg,,Near Mint,Chinese,3,30T-114-NM
+Erika's Jigglypuff,30th Celebration,139,1.03,https://d1rv4ufwpgk2kk.cloudfront.net/14451322.jpg,,Near Mint,Chinese,2,30T-139-NM
+Gengar ex,30th Celebration,76,1.02,https://d1rv4ufwpgk2kk.cloudfront.net/14451390.jpg,,Near Mint,Chinese,11,30T-76-NM
+Kommo-o,ME: 30th Celebration,143/128,1.01,https://d1rv4ufwpgk2kk.cloudfront.net/717621.jpg,,Near Mint,English,3,ME:-143/128-NM
+Koraidon ex,ME: Ascended Heroes,121/217,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/675933.jpg,,CGC,English,1,ME:-121/217-CGC10
+Snorunt,M2a: High Class Pack: MEGA Dream ex,200/193,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/665871-1769902566598.jpg,,SGC 9.5,Japanese,1,M2A-200/193-SGC9.5
+Cyclizar ex,SV08: Surging Sparks,159/191,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/589910.jpg,,Near Mint,English,1,SV0-159/191-NM
+Hisuian Sneasler V,SWSH10: Astral Radiance,094/189,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/272295.jpg,,Near Mint,English,1,SWS-094/189-NM
+Mega Manectric ex,ME01: Mega Evolution,050/132,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/654389-1758927651025.jpg,,Near Mint,English,1,ME0-050/132-NM
+Mamoswine ex,SV09: Journey Together,079/159,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/623506.jpg,,Near Mint,English,1,SV0-079/159-NM
+Charizard V - 103/S-P,S-P: Sword & Shield Promos,103/S-P,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/597304.jpg,,Near Mint,Japanese,1,S-P-103/S-P-NM
+Dragonite V,CS4.5C,38,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/12384347-1788814555396.jpg,,Near Mint,Chinese,1,CS4-38-NM
+Dragonite VSTAR (快龍VSTAR),S10bF: Pokémon GO (Traditional Chinese),050/071,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/1609000670-1796070097915.jpg,,Near Mint,Chinese,1,S10-050/071-NM
+Sylveon Ex,CSV9.5C,76,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/13572387-1788815289768.jpg,,Near Mint,Chinese,1,CSV-76-NM
+Gouging Fire ex,SV: Scarlet & Violet Promo Cards,144,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/579993.jpg,,Near Mint,English,1,SV:-144-NM
+Sandy Shocks ex,SV04: Paradox Rift,108/182,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/523780.jpg,,Near Mint,English,1,SV0-108/182-NM
+Trevenant V,S7R: Blue Sky Stream,007/067,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/569419.jpg,,Near Mint,Japanese,1,S7R-007/067-NM
+Cornerstone Mask Ogerpon ex,CSV8C,121,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/13643853.jpg,,Near Mint,Chinese,1,CSV-121-NM
+Hearthflame Mask Ogerpon Ex,CSV8C,43,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/13573169-1788815273568.jpg,,Near Mint,Chinese,1,CSV-43-NM
+Indeedee V,S4a: Shiny Star V,084/190,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/570999.jpg,,Near Mint,Japanese,1,S4A-084/190-NM
+Pikachu ex,30th Celebration,47,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451359.jpg,,Near Mint,Chinese,8,30T-47-NM
+Pikachu ex,ME: 30th Celebration,054/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/712952.jpg,,Near Mint,English,2,ME:-054/128-NM
+Jirachi ex,ME: 30th Celebration,102/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716495.jpg,,Near Mint,English,4,ME:-102/128-NM
+Mewtwo ex,ME: 30th Celebration,064/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716463.jpg,,Near Mint,English,9,ME:-064/128-NM
+Salamence ex,ME: 30th Celebration,109/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716502.jpg,,Near Mint,English,1,ME:-109/128-NM
+Sylveon ex,ME: 30th Celebration,071/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/696677.jpg,,Near Mint,English,4,ME:-071/128-NM
+Gengar ex,ME: 30th Celebration,090/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716485.jpg,,Near Mint,English,3,ME:-090/128-NM
+Greninja ex,ME: 30th Celebration,021/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/696676.jpg,,Near Mint,English,1,ME:-021/128-NM
+Mew ex,ME: 30th Celebration,066/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716465.jpg,,Near Mint,English,3,ME:-066/128-NM
+Umbreon ex,ME: 30th Celebration,092/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/696835.jpg,,Near Mint,English,1,ME:-092/128-NM
+Lycanroc,ME: 30th Celebration,138/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/696685.jpg,,Near Mint,English,1,ME:-138/128-NM
+Gholdengo,ME: 30th Celebration,142/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716227.jpg,,Near Mint,English,2,ME:-142/128-NM
+Chandelure,ME: 30th Celebration,137/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716224.jpg,,Near Mint,English,2,ME:-137/128-NM
+Scraggy,30th Celebration,116,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451294.jpg,,Near Mint,Chinese,5,30T-116-NM
+Scraggy,ME: 30th Celebration,140/128,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/716225.jpg,,Near Mint,English,2,ME:-140/128-NM
+Moltres,30th Celebration,105,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451273.jpg,,Near Mint,Chinese,5,30T-105-NM
+Zapdos,30th Celebration,108,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/14451280.jpg,,Near Mint,Chinese,5,30T-108-NM
+Solgaleo GX,CSM1aC,090/151,1.00,https://d1rv4ufwpgk2kk.cloudfront.net/1600106561-cn-6a371ca2-9847-4ff5-b79d-b9c512aa0fc5-1793152752930.jpg,,Near Mint,Chinese,1,CSM-090/151-NM

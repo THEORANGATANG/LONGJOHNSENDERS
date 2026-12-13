@@ -74,7 +74,7 @@
 <main>
   <div class="tag hud">// POKÉMON PORTAL</div>
   <h1>CARD VAULT</h1>
-  <p class="lede">Pokémon card singles. Inventory is being scanned and catalogued now.</p>
+  <p class="lede">Pokémon card singles, raw and graded. Showing the most valuable cards in the vault.</p>
 
   <div class="sub" id="sub">// TOP OF THE VAULT</div>
   <div class="grid" id="grid"></div>
@@ -140,13 +140,16 @@
               num:col(H,['number','card number','#','collector number']),
               price:col(H,['price','list price','market price','value']),
               img:col(H,['image','image url','photo','img']),
-              url:col(H,['url','link','ebay url','listing url','ebay'])};
+              url:col(H,['url','listing url','ebay url','link']),
+              cond:col(H,['condition','grade']),
+              lang:col(H,['language'])};
     const get=(r,i)=>i>-1?(r[i]||'').trim():'';
     const cards=rows.slice(1).map(r=>({
       name:get(r,ci.name), set:get(r,ci.set), num:get(r,ci.num),
       price:parseFloat(get(r,ci.price).replace(/[^0-9.]/g,'')),
       img:safeURL(get(r,ci.img))||(get(r,ci.img)&&!/^[a-z]+:/i.test(get(r,ci.img))?get(r,ci.img):''),
-      url:safeURL(get(r,ci.url))
+      url:safeURL(get(r,ci.url)),
+      cond:get(r,ci.cond), lang:get(r,ci.lang)
     })).filter(c=>c.name&&isFinite(c.price)&&c.price>0)
       .sort((a,b)=>b.price-a.price).slice(0,TOP_N);
     if(!cards.length) return placeholders();
@@ -161,10 +164,13 @@
       const nm=document.createElement('div');nm.className='nm';nm.textContent=c.name;el.append(nm);
       const meta=[c.set,c.num&&('#'+c.num.replace(/^#/,''))].filter(Boolean).join(' · ');
       if(meta){const m=document.createElement('div');m.className='meta';m.textContent=meta;el.append(m);}
+      const tags=[c.cond,c.lang].filter(Boolean).join(' · ');
+      if(tags){const t=document.createElement('div');t.className='meta hud';t.style.letterSpacing='.12em';t.style.fontSize='10px';t.textContent=tags.toUpperCase();el.append(t);}
       const pr=document.createElement('div');pr.className='pr';pr.textContent=money(c.price);el.append(pr);
       g.append(el);
     });
-    document.getElementById('status').innerHTML='CLICK A CARD TO BUY ON EBAY';
+    document.getElementById('status').textContent = cards.some(c=>c.url)
+      ? 'CLICK A CARD TO BUY ON EBAY' : 'EBAY LISTINGS GOING LIVE SOON';
   }).catch(placeholders);
 </script>
 </body>
