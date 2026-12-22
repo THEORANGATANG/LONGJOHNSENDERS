@@ -97,7 +97,8 @@
     transition:background .2s,color .2s,box-shadow .2s;
   }
   .buy:hover,.buy:focus-visible{background:#000;color:#fff;box-shadow:0 0 24px rgba(255,255,255,.35);outline:none}
-  .buy[aria-disabled="true"]{background:transparent;color:#fff;opacity:.5;pointer-events:none}
+  .buy[aria-disabled="true"]{background:transparent;color:#fff;opacity:.5;pointer-events:none;
+    font-size:clamp(12px,3.2vw,15px);letter-spacing:.16em}
   .fine{font-size:12px;opacity:.55;margin-top:12px;text-align:center}
 
   .next{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:8px 20px clamp(32px,6vw,64px)}
@@ -176,8 +177,9 @@
       ["Shipping", "Free, USPS"]
     ],
     // Paste your Stripe Payment Link here (https://buy.stripe.com/...).
-    // While empty, the button shows "COMING SOON" and is disabled.
-    stripeLink: ""   // live link (paused): https://buy.stripe.com/5kQfZh9H13eB48bbbx24001
+    // While empty, the button is disabled and shows the status text below.
+    stripeLink: "",  // live link (paused): https://buy.stripe.com/5kQfZh9H13eB48bbbx24001
+    status: "BACKORDERED 3-4 WEEKS"   // shown on the button while stripeLink is empty
   };
   // Upcoming PHub-compatible products (no prices until launch)
   const UPCOMING = [
@@ -201,7 +203,7 @@
   if(/^https:\/\/buy\.stripe\.com\//.test(PRODUCT.stripeLink)){
     buy.href=PRODUCT.stripeLink;
   }else{
-    buy.textContent='COMING SOON';
+    buy.textContent=PRODUCT.status||'COMING SOON';
     buy.setAttribute('aria-disabled','true');
     buy.removeAttribute('href');
   }
