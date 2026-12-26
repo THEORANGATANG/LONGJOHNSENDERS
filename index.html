@@ -112,6 +112,7 @@
   .card h4{font-family:'Orbitron',ui-monospace,monospace;font-size:18px;letter-spacing:.05em}
   .card p{font-size:14px;opacity:.75}
   .card .compat{font-size:12px;letter-spacing:.08em;opacity:.6}
+  .card .cprice{font-family:'Orbitron',ui-monospace,monospace;font-size:18px;opacity:.85}
   .card .soon{margin-top:auto;font-family:'Orbitron',ui-monospace,monospace;font-size:12px;letter-spacing:.25em;
     border:1px solid rgba(255,255,255,.35);padding:10px;text-align:center;opacity:.6}
 
@@ -181,9 +182,14 @@
     stripeLink: "",  // live link (paused): https://buy.stripe.com/5kQfZh9H13eB48bbbx24001
     status: "BACKORDERED 3-4 WEEKS"   // shown on the button while stripeLink is empty
   };
-  // Upcoming PHub-compatible products (no prices until launch)
+  // Upcoming PHub-compatible products. `price` is optional — omit it for
+  // anything not yet priced.
   const UPCOMING = [
-    { name: "PHub Thread Protector", tag: "PART NUMBER 6900002",
+    { name: "PHub-Levon", tag: "PART NUMBER 6900002",
+      desc: "The PHub's 1.375-8 quick-detach external thread with a .900-24 internal thread and a 25° included taper.",
+      compat: ".900-24 internal · 1.375-8 external",
+      price: "$20.00" },
+    { name: "PHub Thread Protector", tag: "PART NUMBER 6900003",
       desc: "Protects the PHub's external threads when nothing is attached. Quick-detach on and off.",
       compat: "Fits PHub · 1.375-8 thread" }
   ];
@@ -215,6 +221,7 @@
     mk('h4','',u.name);
     mk('p','',u.desc);
     mk('div','compat',u.compat);
+    if(u.price) mk('div','cprice',u.price);
     mk('div','soon','COMING SOON');
     $('next-cards').append(c);
   });
