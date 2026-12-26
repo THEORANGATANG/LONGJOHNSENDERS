@@ -62,10 +62,17 @@
   main{
     flex:1;width:100%;max-width:1040px;margin:0 auto;
     padding:clamp(24px,5vw,56px) 20px;
+    display:flex;flex-direction:column;gap:clamp(36px,6vw,72px);
+  }
+  .product{
     display:grid;gap:clamp(28px,5vw,64px);align-items:center;
     grid-template-columns:1fr;
   }
-  @media (min-width:760px){main{grid-template-columns:1fr 1fr}}
+  .product + .product{
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:clamp(36px,6vw,72px);
+  }
+  @media (min-width:760px){.product{grid-template-columns:1fr 1fr}}
 
   .shot{
     position:relative;aspect-ratio:1;display:grid;place-items:center;
@@ -73,6 +80,8 @@
     background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.08),transparent 65%);
   }
   .shot img{width:78%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8))}
+  .shot .pending{font-family:'Orbitron',ui-monospace,monospace;font-size:11px;
+    letter-spacing:.3em;opacity:.45}
   /* HUD corner brackets */
   .shot::before,.shot::after{
     content:"";position:absolute;width:22px;height:22px;border:2px solid #fff;
@@ -137,21 +146,7 @@
   <h1 id="w" aria-label="LONGJOHNSENDERS">LONGJOHNSENDERS</h1>
 </header>
 
-<main>
-  <div class="shot">
-    <img id="p-img" src="assets/phub-drawing.webp" alt="" width="692" height="523">
-  </div>
-
-  <section aria-labelledby="p-name">
-    <div class="tag hud">// PART NUMBER 6900001</div>
-    <h2 id="p-name"></h2>
-    <div class="price" id="p-price"></div>
-    <p class="desc" id="p-desc"></p>
-    <ul class="specs" id="p-specs"></ul>
-    <a class="buy" id="p-buy" href="#">BUY NOW</a>
-    <p class="fine">Secure checkout by Stripe. Ohio sales tax calculated at checkout.<br>Free shipping to U.S. addresses.</p>
-  </section>
-</main>
+<main id="products"></main>
 
 <section class="next" aria-labelledby="next-h">
   <h3 id="next-h">// COMING SOON</h3>
@@ -165,30 +160,48 @@
 </footer>
 
 <script>
-  /* ===== EDIT PRODUCT DETAILS HERE ===== */
-  const PRODUCT = {
-    name:  "PHub",
-    price: "$20.00",
-    desc:  "Precision-machined 316 stainless steel thread adapter. Converts a 1/2-28 thread to the 1.375-8 quick-detach PHub thread for the LONGJOHNSENDERS thread protector.",
-    specs: [                                 // [label, value] — placeholders
-      ["Material", "316 stainless steel"],
-      ["Internal thread", "1/2-28"],
-      ["External thread", "1.375-8"],
-      ["Finish",   "Machined"],
-      ["Shipping", "Free, USPS"]
-    ],
-    // Paste your Stripe Payment Link here (https://buy.stripe.com/...).
-    // While empty, the button is disabled and shows the status text below.
-    stripeLink: "",  // live link (paused): https://buy.stripe.com/5kQfZh9H13eB48bbbx24001
-    status: "BACKORDERED 3-4 WEEKS"   // shown on the button while stripeLink is empty
-  };
-  // Upcoming PHub-compatible products. `price` is optional — omit it for
-  // anything not yet priced.
+  /* ===== EDIT PRODUCT DETAILS HERE =====
+     Each entry gets its own full section: image, specs and button.
+     img: ""          -> shows an IMAGE PENDING placeholder
+     stripeLink: ""   -> button is disabled and shows `status` instead
+     Add a third product by adding a third object.                      */
+  const PRODUCTS = [
+    {
+      pn:    "6900001",
+      name:  "PHub",
+      price: "$20.00",
+      img:   "assets/phub-drawing.webp",
+      desc:  "Precision-machined 316 stainless steel thread adapter. Converts a 1/2-28 thread to the 1.375-8 quick-detach PHub thread for the LONGJOHNSENDERS thread protector.",
+      specs: [
+        ["Material", "316 stainless steel"],
+        ["Internal thread", "1/2-28"],
+        ["External thread", "1.375-8"],
+        ["Finish",   "Machined"],
+        ["Shipping", "Free, USPS"]
+      ],
+      stripeLink: "",  // live link (paused): https://buy.stripe.com/5kQfZh9H13eB48bbbx24001
+      status: "BACKORDERED 3-4 WEEKS"
+    },
+    {
+      pn:    "6900002",
+      name:  "PHub-Levon",
+      price: "$20.00",
+      img:   "",       // no drawing yet
+      desc:  "Precision-machined 316 stainless steel thread adapter. Converts a .900-24 thread with a 25° included taper to the 1.375-8 quick-detach PHub thread.",
+      specs: [
+        ["Material", "316 stainless steel"],
+        ["Internal thread", ".900-24"],
+        ["Internal taper", "25° included"],
+        ["External thread", "1.375-8"],
+        ["Finish",   "Machined"],
+        ["Shipping", "Free, USPS"]
+      ],
+      stripeLink: "",
+      status: "COMING SOON"
+    }
+  ];
+  // Products with no price or spec sheet yet. `price` is optional.
   const UPCOMING = [
-    { name: "PHub-Levon", tag: "PART NUMBER 6900002",
-      desc: "The PHub's 1.375-8 quick-detach external thread with a .900-24 internal thread and a 25° included taper.",
-      compat: ".900-24 internal · 1.375-8 external",
-      price: "$20.00" },
     { name: "PHub Thread Protector", tag: "PART NUMBER 6900003",
       desc: "Protects the PHub's external threads when nothing is attached. Quick-detach on and off.",
       compat: "Fits PHub · 1.375-8 thread" }
@@ -196,23 +209,65 @@
   /* ===================================== */
 
   const $ = id => document.getElementById(id);
-  $('p-name').textContent  = PRODUCT.name;
-  $('p-price').textContent = PRODUCT.price;
-  $('p-desc').textContent  = PRODUCT.desc;
-  $('p-img').alt = PRODUCT.name;
-  PRODUCT.specs.forEach(([k,v])=>{
-    const li=document.createElement('li');
-    const a=document.createElement('span'), b=document.createElement('span');
-    a.textContent=k; b.textContent=v; li.append(a,b); $('p-specs').append(li);
+  const mkEl = (tag,cls,txt)=>{
+    const e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(txt!==undefined) e.textContent=txt;
+    return e;
+  };
+
+  PRODUCTS.forEach(p=>{
+    const wrap=mkEl('div','product');
+
+    // --- image, or placeholder while the drawing is pending
+    const shot=mkEl('div','shot');
+    if(p.img){
+      const im=document.createElement('img');
+      im.src=p.img; im.alt=p.name; im.width=692; im.height=523;
+      shot.append(im);
+    }else{
+      shot.append(mkEl('div','pending','IMAGE PENDING'));
+    }
+
+    // --- details
+    const sec=document.createElement('section');
+    const hid='pname-'+p.pn;
+    sec.setAttribute('aria-labelledby',hid);
+
+    const h2=mkEl('h2','',p.name); h2.id=hid;
+
+    const specs=mkEl('ul','specs');
+    p.specs.forEach(([k,v])=>{
+      const li=document.createElement('li');
+      li.append(mkEl('span','',k), mkEl('span','',v));
+      specs.append(li);
+    });
+
+    const buy=mkEl('a','buy');
+    if(/^https:\/\/buy\.stripe\.com\//.test(p.stripeLink)){
+      buy.href=p.stripeLink;
+      buy.textContent='BUY NOW';
+    }else{
+      buy.textContent=p.status||'COMING SOON';
+      buy.setAttribute('aria-disabled','true');
+    }
+
+    const fine=mkEl('p','fine');
+    fine.append('Secure checkout by Stripe. Ohio sales tax calculated at checkout.',
+                document.createElement('br'),
+                'Free shipping to U.S. addresses.');
+
+    sec.append(
+      mkEl('div','tag hud','// PART NUMBER '+p.pn),
+      h2,
+      mkEl('div','price',p.price),
+      mkEl('p','desc',p.desc),
+      specs, buy, fine
+    );
+
+    wrap.append(shot,sec);
+    $('products').append(wrap);
   });
-  const buy=$('p-buy');
-  if(/^https:\/\/buy\.stripe\.com\//.test(PRODUCT.stripeLink)){
-    buy.href=PRODUCT.stripeLink;
-  }else{
-    buy.textContent=PRODUCT.status||'COMING SOON';
-    buy.setAttribute('aria-disabled','true');
-    buy.removeAttribute('href');
-  }
   UPCOMING.forEach(u=>{
     const c=document.createElement('article'); c.className='card';
     const mk=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=txt; c.append(e); return e;};
