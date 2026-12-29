@@ -243,18 +243,29 @@
       ],
       stripeLink: "",  // live link (paused): https://buy.stripe.com/eVq14n5qL16t6gja7t24002
       status: "COMING SOON"
+    },
+    {
+      pn:    "6900003",
+      name:  "BlunderBussin",
+      price: "$10.00",
+      img:   "assets/blunderbussin-drawing.webp",
+      imgW:  889, imgH: 887,
+      desc:  "3D printed in PLA, with a flared funnel mouth. Protects the threads and adds a little ye olde flair.",
+      specs: [
+        ["Material", "PLA"],
+        ["Internal thread", "1.375-8"],
+        ["External thread", "None"],
+        ["Use", "Remove before use"],
+        ["Shipping", "Free with any PHub"]
+      ],
+      // Sold only as a Stripe optional item on the PHub and PHub-Levon
+      // links, so this one never gets a payment link of its own.
+      stripeLink: "",
+      status: "ADD TO ANY PHUB AT CHECKOUT"
     }
   ];
   // Products with no price or spec sheet yet. `price` is optional.
   const UPCOMING = [
-    { name: "BlunderBussin", tag: "PART NUMBER 6900003",
-      desc: "3D printed in PLA, with a flared funnel mouth. Protects the threads and adds a little ye olde flair.",
-      compat: "Fits PHub and PHub-Levon",
-      img: "assets/blunderbussin-drawing.webp",
-      imgW: 889, imgH: 887,
-      use: "Remove before use.",
-      price: "$10.00",
-      shipping: "Add to any PHub at checkout." }
   ];
   /* ===================================== */
 
@@ -397,6 +408,13 @@
     wrap.append(shot,sec);
     $('products').append(wrap);
   });
+  // Nothing upcoming? Drop the whole section rather than leaving a
+  // heading over an empty row.
+  if(!UPCOMING.length){
+    const nx=document.querySelector('.next');
+    if(nx) nx.remove();
+  }
+
   UPCOMING.forEach(u=>{
     const c=document.createElement('article'); c.className='card';
     const mk=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=txt; c.append(e); return e;};
