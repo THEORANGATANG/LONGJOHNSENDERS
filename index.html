@@ -146,6 +146,9 @@
   .card{border:1px solid rgba(255,255,255,.18);padding:22px;display:flex;flex-direction:column;gap:10px}
   .card .ph{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.2);
     font-family:'Orbitron',ui-monospace,monospace;font-size:11px;letter-spacing:.3em;opacity:.45;margin-bottom:6px}
+  .card .cimg{aspect-ratio:16/9;display:grid;place-items:center;margin-bottom:6px}
+  .card .cimg img{max-width:100%;max-height:100%;width:auto;height:auto;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.8))}
   .card h4{font-family:'Orbitron',ui-monospace,monospace;font-size:18px;letter-spacing:.05em}
   .card p{font-size:14px;opacity:.75}
   .card .compat{font-size:12px;letter-spacing:.08em;opacity:.6}
@@ -247,6 +250,8 @@
     { name: "BlunderBussin", tag: "PART NUMBER 6900003",
       desc: "3D printed in PLA, with a flared funnel mouth. Protects the threads and adds a little ye olde flair.",
       compat: "Fits PHub and PHub-Levon",
+      img: "assets/blunderbussin-drawing.webp",
+      imgW: 889, imgH: 887,
       use: "Remove before use.",
       price: "$10.00",
       shipping: "Add to any PHub at checkout." }
@@ -395,7 +400,15 @@
   UPCOMING.forEach(u=>{
     const c=document.createElement('article'); c.className='card';
     const mk=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=txt; c.append(e); return e;};
-    mk('div','ph','IMAGE PENDING');
+    if(u.img){
+      const box=mk('div','cimg','');
+      const im=document.createElement('img');
+      im.src=u.img; im.alt=u.name;
+      im.width=u.imgW||0; im.height=u.imgH||0;
+      box.append(im);
+    }else{
+      mk('div','ph','IMAGE PENDING');
+    }
     mk('div','tag hud','// '+u.tag);
     mk('h4','',u.name);
     mk('p','',u.desc);
