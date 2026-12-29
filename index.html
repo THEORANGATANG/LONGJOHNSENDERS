@@ -109,6 +109,9 @@
   .buy[aria-disabled="true"]{background:transparent;color:#fff;opacity:.5;pointer-events:none;
     font-size:clamp(12px,3.2vw,15px);letter-spacing:.16em}
   .fine{font-size:12px;opacity:.55;margin-top:12px;text-align:center}
+  .noship{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.04em;
+    text-align:center;opacity:.8;margin:10px 0 0;padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.12)}
 
   .notify{margin-top:20px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
   .notify .nhead{font-family:'Orbitron',ui-monospace,monospace;font-size:11px;
@@ -185,6 +188,10 @@
 </footer>
 
 <script>
+  // States these products are not shipped to. Applies to every product
+  // below. Empty the list and the notice disappears.
+  const NO_SHIP_STATES = ["CA","DE","HI","IL","MA","NJ","NY","RI"];
+
   // Where the "notify me" form posts. Paste a form endpoint here — e.g. a
   // Formspree URL like https://formspree.io/f/xxxxxxxx. While this is empty
   // no form is rendered, so the page never ships a dead signup box.
@@ -363,6 +370,11 @@
       mkEl('p','desc',p.desc),
       specs, buy, fine
     );
+
+    if(NO_SHIP_STATES.length){
+      sec.append(mkEl('p','noship',
+        '// Not shipped to '+NO_SHIP_STATES.join(', ')));
+    }
 
     // Stock notification signup — only where the part can't be bought yet,
     // and only once an endpoint is configured above.
