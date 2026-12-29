@@ -209,6 +209,7 @@
       name:  "PHub",
       price: "$20.00",
       img:   "assets/phub-drawing.webp",
+      imgW:  692, imgH: 523,
       desc:  "Precision-machined 316 stainless steel thread adapter. Converts a 1/2-28 thread to the 1.375-8 quick-detach PHub thread for the LONGJOHNSENDERS thread protector.",
       specs: [
         ["Material", "316 stainless steel"],
@@ -224,7 +225,8 @@
       pn:    "6900002",
       name:  "PHub-Levon",
       price: "$20.00",
-      img:   "",       // no drawing yet
+      img:   "assets/levon-drawing.webp",
+      imgW:  765, imgH: 552,
       desc:  "Precision-machined 316 stainless steel thread adapter. Converts a Plan B internal (29/32-24 UNEF thread with a 25° included taper) to the 1.375-8 quick-detach PHub thread.",
       specs: [
         ["Material", "316 stainless steel"],
@@ -329,7 +331,8 @@
     const shot=mkEl('div','shot');
     if(p.img){
       const im=document.createElement('img');
-      im.src=p.img; im.alt=p.name; im.width=692; im.height=523;
+      im.src=p.img; im.alt=p.name;
+      im.width=p.imgW||692; im.height=p.imgH||523;
       shot.append(im);
     }else{
       shot.append(mkEl('div','pending','IMAGE PENDING'));
